@@ -16,24 +16,39 @@
                     <p class="tab1 txtsizesubtitle">{{p_insert1}}</p>
                     <app-aux-func class="sqlcell tab2" [arrstr]="q1_insert"></app-aux-func>
 
-                    @for (hdrAndqry of headerqries; track $index) {
-                        @if(hdrAndqry.p!==undefined){
-                        <p class="tab1 txtsizesubtitle">{{hdrAndqry.p}}</p>
+                    @for (hdrAndqry of headerqries; track hdrAndqry; let j = $index) {
+                        @if(hdrAndqry.p!==undefined){                        
+                            @if(j==2){
+                                <h3>{{arr.subdesc}}</h3>
+                                <p class="tab1 txtsizesubtitle">{{hdrAndqry.p}}</p>
+                                <app-aux-func class="sqlcell tab2" [arrstr]="q4_insert"></app-aux-func>
+                            }
+                            @else {
+                                <p class="tab1 txtsizesubtitle">{{hdrAndqry.p}}</p>
+                            }
                         }
                         <div>
-                            <p class="tab1 spacingAfter txtsizesubtitle">{{hdrAndqry.headerquery}}</p>    
-                            <ul>
-                                @for (item of hdrAndqry.reg; track $index) {
-                                    <li>{{item}}</li>
-                                }
-                            </ul>                                   
+                            <p class="tab1 spacingAfter txtsizesubtitle">{{hdrAndqry.headerquery}}</p>
+                            @if (j!==2) {
+                                <ul>
+                                    @for (item of hdrAndqry.reg; track $index) {
+                                        <li>{{item}}</li>
+                                    }
+                                </ul>
+                            }
                         </div>    
     
                         <!-- <mat-card-subtitle>{{arrobjqueries1[0].headerquery}}</mat-card-subtitle> -->
                         <app-aux-func class="sqlcell tab2" [arrstr]="hdrAndqry.arr"></app-aux-func>
-                    }
-                    
-
+                        @if(j===1){
+                            <mat-card-content id="mcc_note">
+                                <div>
+                                    <p>{{tipDb_Insert}}</p>
+                                </div>
+                            </mat-card-content>                                         
+                        }                       
+                    }  
+                
                 }
             </section>
         }            

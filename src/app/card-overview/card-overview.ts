@@ -3,7 +3,8 @@ import { MatCardModule } from '@angular/material/card';
 import {UpperCasePipe}  from '@angular/common'
 import { AuxFunc } from '../pages/aux-func/aux-func';
 import { MatIcon } from '@angular/material/icon';
-import { constDB } from '../contentsmenues';
+import { constDB, dbObj } from '../contentsmenues';
+import { elementAt } from 'rxjs';
 
 function overHandler(event: any) {}
 function downHandler(ev: any) {}
@@ -25,12 +26,23 @@ export class CardOverview implements OnInit, AfterViewInit  {
     this.printMainTables()
     this.printTablRes()    
     this.pointerMoveEv()
+    this.addEvents()
   }
 
   ngAfterViewInit(): void {    
     this.goTop();
   }
 
+  addEvents() {
+    // mat-card
+    const elmnt = document.querySelector('#goUp'); 
+    elmnt?.addEventListener('wheel', this.appearbutt)
+    
+    // FAB
+    const elFabbut = document.querySelector('#fabbutt1'); 
+    elFabbut?.addEventListener('click', this.goTop)
+
+  }
 
   pointerMoveEv(){
     const el1 = document.getElementById("goUp"); 
@@ -114,7 +126,7 @@ export class CardOverview implements OnInit, AfterViewInit  {
 
   q4 = "SELECT cond_id , SUM ( subj_cred ) Amount_Credit FROM conduct JOIN subjects ON ( cond_subj = subj_cod ) GROUP BY cond_id ORDER BY Amount_Credit ;"
   
-  qhaving1 = "SELECT teac_id , teac_name , COUNT ( * ) subjects FROM teachers JOIN conduct on ( teac_id = cond_id ) GROUP BY teac_id , teac_name having count ( * ) >= 2"
+  qhaving1 = dbObj.qhaving1
   qhaving2 = "select teac_id , teac_name , count ( * ) subjects from teachers , conduct , subjects where teac_id = cond_id and cond_subj = subj_cod group by teac_id , teac_name having sum ( subj_cred ) > 5"
 
   arrqueries1: string[] = this.q1.split(" ");
@@ -270,4 +282,3 @@ function showFabButt(bt: HTMLElement) {
 function hideFabButt(bt: HTMLElement) {
   bt.className="mdc-fab--exited"
 }
-

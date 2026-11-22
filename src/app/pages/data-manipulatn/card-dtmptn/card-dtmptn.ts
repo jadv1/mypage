@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from '@angular/material/card';
-import { constDB, tabTeacher } from '../../../contentsmenues';
+import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj } from '../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 @Component({
@@ -18,29 +18,34 @@ export class CardDtmptn {
 
   
   // ====================================================== MESSAGES ====================================================== //
+  tipDb_Insert = tipDb_Insert
   msgaggre: string = "In order to modify the database, we can use 3 commands INSERT, DELETE, and UPDATE"; 
   p_insert1 = "To enter new data into a database, we'll use the SQL INSERT command.\
              The minimal expression comprises two clauses: INTO and VALUES."
-  p_insert2 = 'Sometimes we are not interested in—or are unable to—assign values to \
-            each and every column, or we will do so in an order different from the \
-            one specified in the “CREATE TABLE” statement that defined the table.'
-
-             q1 = "INSERT INTO tableName VALUES ( expressionList )"
+  p_insert2 = p_insert2
+  p_insert4 = dbObj.p_insert4
+  q1 = dbObj.q1
              
              q2 = "INSERT INTO "+tabTeacher.tabname+" VALUES ( "+getExpressionList(this.reg1)+" )"             
              q3 = "INSERT INTO "+tabTeacher.tabname+" ("+tabTeacher.fieldname.f1+", "+tabTeacher.fieldname.f2+") VALUES ( "+getExpressionList(this.reg2)+" )"
+  q4 = dbObj.q4
+  q4_1 = dbObj.q4_1+dbObj.s4_1
   // ====================================================== END MESSAGES ====================================================== //
 
   q1_insert: string[] = this.q1.split(" ");
 
   q2_insert: string[] = this.q2.split(" ");
   q3_insert: string[] = this.q3.split(" ");
+  q4_insert: string[] = this.q4.split(" ");
+  q4_1_insert: string[] = this.q4_1.split(" ");
   
   headerqries = [
     {p:undefined, headerquery: 'Register a new teacher with the following information:', arr: this.q2_insert, reg: this.reg1},
-    {p:this.p_insert2, headerquery: 'Register a teacher with ID number '+this.Id2+' and the name '+this.name2, arr: this.q3_insert, reg: this.reg2}]
+    {p:this.p_insert2, headerquery: 'Register a teacher with ID number '+this.Id2+' and the name '+this.name2, arr: this.q3_insert, reg: this.reg2},
+    {p:this.p_insert4, headerquery: dbObj.headerquery4, arr: this.q4_1_insert, reg: this.reg2}
+  ]
 
-  arrSessions = [{desc: "Insert", arrObjQueries: this.headerqries},
+  arrSessions = [{desc: "Insert", subdesc: dbObj.h3, arrObjQueries: this.headerqries},
                  {desc: "Update"},
                  {desc: "Delete"}];
 }

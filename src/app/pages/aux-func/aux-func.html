@@ -7,7 +7,14 @@
                 @switch(qword?.toUpperCase()) {
                     @case("SELECT" | uppercase){ <!-- Using pipe just for test -->
                         <span class="qkeyword">{{(qword + " ") | uppercase}}</span>
-                    }                                                                
+                    }
+                    @case("_SELECT" | uppercase){ <!-- For the INSERT INTO Subqueries -->
+                        <br/>
+                        <span class="qkeyword tab1">{{("SELECT" + " ") | uppercase}}</span>
+                    }
+                    @case("_from".toUpperCase()) {                        
+                        <span class="qkeyword">{{("from" + " ").toUpperCase()}}</span>
+                    }                                                                                                 
                     @case("FROM".toUpperCase())
                     @case("Where".toUpperCase()) {
                         <br/>
@@ -51,6 +58,7 @@
                         <span class="qkeyword">{{(qword).toUpperCase()}}</span>
                     }                                                                                                        
                     @case("VALUES"){
+                        <br/>
                         <span class="qkeyword">{{(qword).toUpperCase()}}</span>
                     }                                                                                                        
                     @case(",".toUpperCase()){
