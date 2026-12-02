@@ -5,6 +5,10 @@
         <code>
             @for (qword of arrstr; track qword; let k = $index) {
                 @switch(qword?.toUpperCase()) {
+                    @case("update" | uppercase)
+                    @case("delete" | uppercase){
+                        <span class="qkeyword">{{(qword + " ") | uppercase}}</span>
+                    }
                     @case("SELECT" | uppercase){ <!-- Using pipe just for test -->
                         <span class="qkeyword">{{(qword + " ") | uppercase}}</span>
                     }
@@ -14,7 +18,11 @@
                     }
                     @case("_from".toUpperCase()) {                        
                         <span class="qkeyword">{{("from" + " ").toUpperCase()}}</span>
+                    }  
+                    @case("_where".toUpperCase()) {                        
+                        <span class="qkeyword">{{("where" + " ").toUpperCase()}}</span>
                     }                                                                                                 
+                    @case("set".toUpperCase())
                     @case("FROM".toUpperCase())
                     @case("Where".toUpperCase()) {
                         <br/>

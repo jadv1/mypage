@@ -20,8 +20,6 @@ export class CardDtmptn {
   // ====================================================== MESSAGES ====================================================== //
   tipDb_Insert = tipDb_Insert
   msgaggre: string = "In order to modify the database, we can use 3 commands INSERT, DELETE, and UPDATE"; 
-  p_insert1 = "To enter new data into a database, we'll use the SQL INSERT command.\
-             The minimal expression comprises two clauses: INTO and VALUES."
   p_insert2 = p_insert2
   p_insert4 = dbObj.p_insert4
   q1 = dbObj.q1
@@ -31,9 +29,6 @@ export class CardDtmptn {
   q4 = dbObj.q4
   q4_1 = dbObj.q4_1+dbObj.s4_1
   // ====================================================== END MESSAGES ====================================================== //
-
-  q1_insert: string[] = this.q1.split(" ");
-
   q2_insert: string[] = this.q2.split(" ");
   q3_insert: string[] = this.q3.split(" ");
   q4_insert: string[] = this.q4.split(" ");
@@ -45,9 +40,18 @@ export class CardDtmptn {
     {p:this.p_insert4, headerquery: dbObj.headerquery4, arr: this.q4_1_insert, reg: this.reg2}
   ]
 
-  arrSessions = [{desc: "Insert", subdesc: dbObj.h3, arrObjQueries: this.headerqries},
-                 {desc: "Update"},
-                 {desc: "Delete"}];
+  arrSessions = [{desc: "Insert", 
+                  p_insert1 : "To enter new data into a database, we'll use the SQL INSERT command.\
+                              The minimal expression comprises two clauses: INTO and VALUES.",
+                  q1_insert: this.q1.split(" "),
+                  subdesc: dbObj.h3, arrObjQueries: this.headerqries},
+                 {desc: "Delete", 
+                  p_insert1 : dbObj.dlt.p1,
+                  q1_insert: dbObj.dlt.q1.split(" "),
+                },
+                 {desc: "Update", 
+                  p_insert1 : dbObj.upd.p1,
+                  q1_insert: dbObj.upd.q1.split(" "),}];
 }
 function getExpressionList(reg1: any) {
   let explist="'"

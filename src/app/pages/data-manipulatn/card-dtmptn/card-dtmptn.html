@@ -12,10 +12,9 @@
         @for (arr of arrSessions; track arr; let i = $index){            
             <section>
                 <h2>{{arr.desc}}</h2>
-                @if (arr.desc==arrSessions[0].desc) {
-                    <p class="tab1 txtsizesubtitle">{{p_insert1}}</p>
-                    <app-aux-func class="sqlcell tab2" [arrstr]="q1_insert"></app-aux-func>
-
+                <p class="tab1 txtsizesubtitle">{{arr.p_insert1}}</p>
+                <app-aux-func class="sqlcell tab2" [arrstr]="arr.q1_insert"></app-aux-func>
+                @if (arr.desc==arrSessions[0].desc) {<!-- Insert -->                    
                     @for (hdrAndqry of headerqries; track hdrAndqry; let j = $index) {
                         @if(hdrAndqry.p!==undefined){                        
                             @if(j==2){
@@ -49,6 +48,12 @@
                         }                       
                     }  
                 
+                }
+                @else if (arr.desc==arrSessions[2].desc) {<!-- Delete -->
+
+                }
+                @else {<!-- Update -->
+
                 }
             </section>
         }            

@@ -3,7 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import {UpperCasePipe}  from '@angular/common'
 import { AuxFunc } from '../pages/aux-func/aux-func';
 import { MatIcon } from '@angular/material/icon';
-import { constDB, dbObj } from '../contentsmenues';
+import { addEvents, constDB, dbObj, goTop, pointerMoveEv } from '../contentsmenues';
 import { elementAt } from 'rxjs';
 
 function overHandler(event: any) {}
@@ -25,94 +25,12 @@ export class CardOverview implements OnInit, AfterViewInit  {
   ngOnInit():void{    
     this.printMainTables()
     this.printTablRes()    
-    this.pointerMoveEv()
-    this.addEvents()
+    pointerMoveEv()
+    addEvents()
   }
 
   ngAfterViewInit(): void {    
-    this.goTop();
-  }
-
-  addEvents() {
-    // mat-card
-    const elmnt = document.querySelector('#goUp'); 
-    elmnt?.addEventListener('wheel', this.appearbutt)
-    
-    // FAB
-    const elFabbut = document.querySelector('#fabbutt1'); 
-    elFabbut?.addEventListener('click', this.goTop)
-
-  }
-
-  pointerMoveEv(){
-    const el1 = document.getElementById("goUp"); 
-    const bt = document.getElementById("fabbutt1");
-    
-    // layerY R:[0-2440]
-    let yheight = 500;    
-
-    if(el1!=null){
-      el1.addEventListener("pointermove", (e) => { 
-        e.preventDefault()
-        
-        if(e.view!=null){
-           var screenArea = e.view?.outerWidth * e.view?.outerHeight / 1000      
-           //Depending on the device, how soon the FAB will show     
-           if(screenArea>1900){
-              yheight = 1100;              
-            }
-            else if(screenArea>900){              
-              yheight = 700;
-           }
-        }
-
-        if(bt!=null){
-          (e.layerY>yheight)?showFabButt(bt):hideFabButt(bt)
-        }
-        // console.log("Pointer Move")
-        // console.log("clientX")        
-        // console.log(event.clientY)
-        // this.arrmov.push(event.clientY)
-
-        // console.log("layerX")        
-        // console.log(e.layerY)
-        // console.log("movementX")
-        // console.log(event.movementX)
-        // console.log(event.movementY)
-        // console.log("offsetX")        
-        // console.log(event.offsetY)
-        // console.log("pageX")        
-        // console.log(e.view?.outerWidth)
-        // console.log(e.view?.outerHeight)
-        // console.log("screenX")        
-        // console.log(e.screenY)
-        // console.log("x")
-        // console.log(e.x)
-        // console.log(e.y)
-        
-      })
-    }
-  }
-
- 
-  appearbutt() {  
-    const el = document.querySelector('#titleh1');
-    const bt = document.getElementById("fabbutt1");
-          
-        if(bt!=null){
-          // This value is aprox 97 at start
-          (el!=null && el.getBoundingClientRect().y<0)?showFabButt(bt):hideFabButt(bt)
-        }    
-    
-  }
-  
-  goTop() {    
-    const bt = document.getElementById("fabbutt1");
-    if(bt!=null){
-      bt.className="mdc-fab--exited"      
-    }
-    const element = document.querySelector('#goUp');
-    element?.scrollIntoView();    
+    goTop();
   }
   
   subtitleH4: String[] = [    
@@ -274,11 +192,4 @@ function printTabls(bucket_tables: { nameTbl: string; tbl: string[]; }[], arr3Dr
       }
     }
   }
-}
-function showFabButt(bt: HTMLElement) {
-  bt.className="posfixed mdc-fab"
-  
-}
-function hideFabButt(bt: HTMLElement) {
-  bt.className="mdc-fab--exited"
 }
