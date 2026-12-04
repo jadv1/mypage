@@ -61,8 +61,7 @@ export var dbObj = {
                 with the same data as our table "+tabTeacher.tabname+" has. The following query will do the job:",
   p_insert4: "It is possible to insert the result of a query instead of specifying the exact \
             list of values to be inserted. This allows us to insert multiple rows into a table \
-            with a single operation, there will be as many rows inserted as the number of rows the \
-            SELECT statement returns.",
+            with a single operation, there will be as many rows inserted as the number of rows the "+kWDb.sel+"statement returns.",
   dlt: {
     p1: kWDb.dlt+"allows us to delete the rows in a table (relation). Rows are deleted from only one table at a time. \
             Nevertheless, the deletion may propagate to rows in other relations if Referential Triggered Actions are \
