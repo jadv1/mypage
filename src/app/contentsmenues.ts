@@ -43,7 +43,10 @@ export var p_insert2 = "Sometimes we are not interested in—or are unable to—
                         and no default value. Columns with NULL allowed or DEFAULT values are \
                         the ones that can be left out."
 
-let kWDb = {insint: "INSERT INTO ", dlt: "DELETE ", udt: "UPDATE "}
+let kWDb = {
+  insint: "INSERT INTO ", 
+  dlt: "DELETE ", 
+  udt: "UPDATE "}
 
 export var dbObj = {
   qhaving1: "SELECT teac_id , teac_name , COUNT ( * ) subjects FROM teachers JOIN conduct on ( teac_id = cond_id ) GROUP BY teac_id , teac_name having count ( * ) >= 2",
