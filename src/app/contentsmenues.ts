@@ -46,10 +46,12 @@ export var p_insert2 = "Sometimes we are not interested in—or are unable to—
 let kWDb = {
   insint: "INSERT INTO ", 
   dlt: "DELETE ", 
-  udt: "UPDATE "}
+  udt: "UPDATE ",
+  sel: "SELECT "
+}
 
 export var dbObj = {
-  qhaving1: "SELECT teac_id , teac_name , COUNT ( * ) subjects FROM teachers JOIN conduct on ( teac_id = cond_id ) GROUP BY teac_id , teac_name having count ( * ) >= 2",
+  qhaving1: kWDb.sel+"teac_id , teac_name , COUNT ( * ) subjects FROM teachers JOIN conduct on ( teac_id = cond_id ) GROUP BY teac_id , teac_name having count ( * ) >= 2",
   q1: kWDb.insint + "tableName VALUES ( expressionList )",
   q4: kWDb.insint + "tableName [ ( columnList ) ] QUERY",
   q4_1: kWDb.insint + tabTeacher.tabname_temp+" ",
