@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from '@angular/material/card';
-import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj } from '../../../contentsmenues';
+import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj } from '../../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 @Component({

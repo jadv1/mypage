@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { PageAggregation } from './pages/page-aggregation/page-aggregation'
-import { PageJoins } from './pages/page-joins/page-joins';
-import { PageDbRelationship } from './pages/page-db-relationship/page-db-relationship';
-import { PageSubqueries } from './pages/page-subqueries/page-subqueries';
-import { PageColsArithmetics } from './pages/page-cols-arithmetics/page-cols-arithmetics';
-import { PageSets } from './pages/page-sets/page-sets';
+import { PageAggregation } from './data-bases/pages/page-aggregation/page-aggregation'
+import { PageJoins } from './data-bases/pages/page-joins/page-joins';
+import { PageDbRelationship } from './data-bases/pages/page-db-relationship/page-db-relationship';
+import { PageSubqueries } from './data-bases/pages/page-subqueries/page-subqueries';
+import { PageColsArithmetics } from './data-bases/pages/page-cols-arithmetics/page-cols-arithmetics';
+import { PageSets } from './data-bases/pages/page-sets/page-sets';
 import { DataBases } from './data-bases/data-bases';
 import { Programming } from './programming/programming';
 import { SwPt } from './sw-pt/sw-pt';
@@ -13,8 +13,8 @@ import { FuctionalTesting } from './sw-pt/pages/fuctional-testing/fuctional-test
 import { NonFuctionalTesting } from './sw-pt/pages/non-fuctional-testing/non-fuctional-testing';
 import { Playwright } from './sw-pt/pages/playwright/playwright';
 import { Selenium } from './sw-pt/pages/selenium/selenium';
-import { PageEtl } from './pages/page-etl/page-etl';
-import { DataManipulatn } from './pages/data-manipulatn/data-manipulatn';
+import { PageEtl } from './data-bases/pages/page-etl/page-etl';
+import { DataManipulatn } from './data-bases/pages/data-manipulatn/data-manipulatn';
 
 export const routes: Routes = [    
     {

@@ -10,9 +10,8 @@ import { GridListDynamic } from '../grid-list-dynamic/grid-list-dynamic';
 import {MatCardModule} from '@angular/material/card';
 import {MatTableModule} from '@angular/material/table';
 import { TableContents } from '../table-contents/table-contents';
-import { CardOverview } from '../card-overview/card-overview';
 import { RouterOutlet } from '@angular/router';
-import { PageAggregation } from '../pages/page-aggregation/page-aggregation';
+import { PageAggregation } from '../data-bases/pages/page-aggregation/page-aggregation';
 
 @Component({  
   selector: 'app-tab-group-basic',

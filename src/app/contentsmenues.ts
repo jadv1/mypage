@@ -118,8 +118,16 @@ function hideFabButt(bt: HTMLElement) {
 }
 
 export function  appearbutt() {  
-    const el = document.querySelector('#titleh1');
-    const bt = document.getElementById("fabbutt1");
+  // A TypeScript error occurs when using "querySelector" solingly because the DOM method or Angular API you are 
+// using returns a generic Element (which also includes SVG or XML elements), while 
+// your function or variable specifically expects an HTMLElement.
+
+  // If you must use document.querySelector() or nativeElement.querySelector(), 
+// pass <HTMLElement> as a generic type parameter.
+  const bt = document.querySelector<HTMLElement>("#fabbutt1");
+
+  // If you are 100% certain the element is an HTML element (and not an <svg>), you can cast it directly.
+  const el = document.querySelector('#titleh1') as HTMLElement;
           
         if(bt!=null){
           // This value is aprox 97 at start
@@ -129,17 +137,17 @@ export function  appearbutt() {
   }
 
 export function goTop() {    
-    const bt = document.getElementById("fabbutt1");
+    const bt = document.querySelector<HTMLElement>("#fabbutt1");
     if(bt!=null){
       hideFabButt(bt)     
     }
-    const element = document.querySelector('#goUp');
+    const element = document.querySelector<HTMLElement>('#goUp');
     element?.scrollIntoView();    
 }
 
 export function  pointerMoveEv(){
-    const el1 = document.getElementById("goUp"); 
-    const bt = document.getElementById("fabbutt1");
+  const bt = document.querySelector<HTMLElement>("#fabbutt1");
+  const el1 = document.querySelector<HTMLElement>("#goUp"); 
     
     // layerY R:[0-2440]
     let yheight = 500;    

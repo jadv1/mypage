@@ -1,10 +1,12 @@
 import { AfterViewInit, Component, OnInit} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import {UpperCasePipe}  from '@angular/common'
-import { AuxFunc } from '../pages/aux-func/aux-func';
+
 import { MatIcon } from '@angular/material/icon';
-import { addEvents, constDB, dbObj, goTop, pointerMoveEv } from '../contentsmenues';
+import { addEvents, constDB, dbObj, goTop, pointerMoveEv } from '../../../../contentsmenues';
 import { elementAt } from 'rxjs';
+import { AuxFunc } from '../../aux-func/aux-func';
+
 
 function overHandler(event: any) {}
 function downHandler(ev: any) {}
