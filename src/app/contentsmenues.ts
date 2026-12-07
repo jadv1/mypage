@@ -71,7 +71,7 @@ export var dbObj = {
   upd: {
     p1: kWDb.udt+"allows us to modify the information contained in a relation.",
     q1: kWDb.udt+"tableName [tableAlias] SET { { field=expression | field=subquery} | fieldList=subquery} \
-        [ _WHERE condition ]"  
+        _[ _WHERE condition ]"  
   }  
 
 }
@@ -155,12 +155,13 @@ export function  pointerMoveEv(){
     if(el1!=null){
       el1.addEventListener("pointermove", (e) => { 
         e.preventDefault()
+        let evheight=0;
         
         if(e.view!=null){
-           var screenArea = e.view?.outerWidth * e.view?.outerHeight / 1000      
+           var screenArea = e.view.outerWidth * e.view.outerHeight / 1000      
            //Depending on the device, how soon the FAB will show     
            if(screenArea>1900){
-              yheight = 1100;              
+              yheight = 1000;              
             }
             else if(screenArea>900){              
               yheight = 700;

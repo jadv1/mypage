@@ -1,9 +1,10 @@
-<mat-card class="card" appearance="outlined">
-            <mat-card-header class="m-c-content">
-            <!-- <div mat-card-avatar class="card-header-image"></div> -->
-            <mat-card-title>
-                <mat-card-content class="card-title">
-                    <h1>{{titleh1}}</h1>
+<mat-card id="goUp" class="card" appearance="outlined">
+
+    <mat-card-header class="m-c-content">
+    
+        <mat-card-title>
+            <mat-card-content class="card-title">
+                <h1 id="titleh1">{{titleh1}}</h1>
                 </mat-card-content>
             </mat-card-title>
         </mat-card-header>
@@ -60,15 +61,3 @@
                 
         </mat-card-content>
 </mat-card>
-
-<!-- @for (odescheader of arr.arrObjQueries; track odescheader; let j = $index) {
-
-                 @if (isStrHaving(arr.desc)) {
-                <div>
-                    <p class="tab1 spacingAfter txtsizesubtitle">{{msghaving[j]}}</p>                                       
-                </div>                 
-                }
-                <mat-card-subtitle>{{odescheader.headerquery}}</mat-card-subtitle>               
-                        
-                <app-aux-func class="sqlcell" [arrstr]="odescheader.arr"></app-aux-func>
-            } -->

@@ -4,7 +4,6 @@ import {UpperCasePipe}  from '@angular/common'
 
 import { MatIcon } from '@angular/material/icon';
 import { addEvents, constDB, dbObj, goTop, pointerMoveEv } from '../../../../contentsmenues';
-import { elementAt } from 'rxjs';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 

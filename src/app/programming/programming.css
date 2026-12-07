@@ -39,8 +39,7 @@ span{
 }
 button:hover{
   border-radius: 50%;
-  background: #bab796;
-  /* background: rgb(247, 255, 248); */
+  background: #bab796;  
 }
 mat-icon{
     margin-left: 0px;

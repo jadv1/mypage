@@ -81,6 +81,10 @@
                     @case(">".toUpperCase()){
                         <span class="qspecchar">{{" " + qword + " "}}</span>
                     }
+                    @case("_[".toUpperCase()){
+                        <br/>
+                        <span class="qchar">{{qword.substring(1, qword.length)}}</span>
+                    }
                     @case("(".toUpperCase()){
                         <span class="qspecchar">{{qword}}</span>
                     }

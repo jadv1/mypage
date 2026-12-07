@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from '@angular/material/card';
-import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj } from '../../../../contentsmenues';
+import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj, pointerMoveEv, addEvents } from '../../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 @Component({
@@ -9,7 +9,47 @@ import { AuxFunc } from '../../aux-func/aux-func';
   styleUrl: './card-dtmptn.css',
   templateUrl: './card-dtmptn.html',
 })
-export class CardDtmptn {
+
+export class CardDtmptn implements OnInit{
+
+  ngOnInit():void{    
+    let elem_span1 = document.createElement('span'); 
+    elem_span1.classList.add("mat-mdc-button-persistent-ripple", "mdc-fab__ripple")
+    
+    let elem_mtico = document.createElement('mat-icon'); 
+    elem_mtico.classList.add("mat-icon", "material-icons");   
+    elem_mtico.setAttribute("role","img");
+    elem_mtico.textContent = "arrow_upward";
+    let elem_span2 = document.createElement('span'); 
+    elem_span2.className = "mdc-button__label";
+    elem_span2.appendChild(elem_mtico);
+
+    let elem_span3 = document.createElement('span'); 
+    elem_span3.className = "mat-focus-indicator";
+
+    let elem_span4 = document.createElement('span'); 
+    elem_span4.className = "mat-mdc-button-touch-target";
+
+    let elem_span5 = document.createElement('span'); 
+    elem_span5.classList.add("mat-ripple", "mat-mdc-button-ripple")
+
+    let elem_btn = document.createElement('button'); 
+    elem_btn.id = "fabbutt1";
+    elem_btn.classList.add("posfixed", "mdc-fab", "mdc-fab--exited")
+    
+    elem_btn.appendChild(elem_span1)
+    elem_btn.appendChild(elem_span2)
+    elem_btn.appendChild(elem_span3)
+    elem_btn.appendChild(elem_span4)
+    elem_btn.appendChild(elem_span5)
+
+    let elem_matcrd = document.querySelector('app-card-dtmptn'); 
+    elem_matcrd?.appendChild(elem_btn);
+
+    pointerMoveEv();
+    addEvents();
+  }
+
   titleh1 = constDB.topicdman
   Id2 = tabTeacher.records[1].id
   name2 = tabTeacher.records[1].name
