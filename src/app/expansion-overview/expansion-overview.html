@@ -8,8 +8,7 @@
                   <mat-panel-title> {{subjt.sb}} </mat-panel-title>
               </mat-expansion-panel-header>
 
-              @if(dtsrcArrArr[i]!=null){
-              <!-- @if(title==subjectDB){ -->
+              @if(dtsrcArrArr[i]!=null){              
               <nav>
                 <mat-tree #tree [dataSource]="dtsrcArrArr[i]" [childrenAccessor]="childrenAccessor">
                   

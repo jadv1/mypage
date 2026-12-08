@@ -49,6 +49,8 @@ body {
 
   // Reset the user agent margin.
   margin: 0;
+  margin-left: 10%;
+  margin-right: 10%;
   height: 100%;
 }
 
@@ -120,29 +122,11 @@ mat-tab-header{
 //   background-color: var(--mat-sys-surface);
 // }
 
-.gridMain {
-  display: flex !important; 
-  // padding-top: 2px;
-  width: 136em;
-  height: auto;  
-  background-color: var(--mat-sys-surface);
-}
-
-#gridR{  
-  margin-right: 15em;   
-}
-#gridL{
-  width: 48em;  
-}
-
-#gridL, #gridR{
-  // background-color: rgb(237, 235, 235);
-  height: 100%;
-}
-
 app-expansion-overview {  
-    position: fixed; 
+    position: absolute;      
+    z-index: 1;
 };
+
 
 .app-toolbar {
     position: fixed;
@@ -223,7 +207,7 @@ pre{
   // background-image:  url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
   background-size: cover;
   border-radius: 100%;
-  margin-left: 910px;
+  margin-left: 1411px;
   padding: 0.5% 0.5% 0.5% 0.5%;  
 }
 
@@ -303,60 +287,84 @@ address{
   }
 }
 
-@media screen and (max-width:1920px){
-  app-expansion-overview {
-    width: 26.3em;    
-  };
-  #gridR{
-    width: 169em;
-  };
-  #gridL{
-    width: 47.5em
-  };
-  #gridLx{      
-    display: none !important;
-  };
-  .posfixed{
-    right: 135px;    
-  }
+.gridMain {
+  position: relative;    
+  display: flex;      
+  justify-content: center;  
+  height: auto;  
+  background-color: var(--mat-sys-surface);
+}
+#gridL{
+  width: 733px;  
+}
+
+#gridR{  
+  // Aura = 1920px
+  width: 1187px;
+  flex:1;   
+  margin-left: -442px;
+}
+
+#gridL, #gridR{  
+  height: 100%;
+}
+
+#gridLx{      
+  display: none !important;
+};
+
+.posfixed{
+  right: 180px;    
+}
+
+.routerstyling{
+  position: relative;  
+  display: block;
+  width: inherit;  
+}    
+
+mat-accordion{
+  position: fixed;
 }
 
 @media screen and (max-width:1440px){
-  app-expansion-overview {
-    width: 16.35em;  
-  };
-  .gridMain {
-    width: 85.5em;
-  };
+  .card-header-image {margin-left: 910px;};
   #gridL{
-    width: 41em;
+    width: 410px;
   };
   #gridR{
-    width: 154em;
-    margin-right: 7em;
+    // Aura = 1100px
+    width: 680px;
+    flex:1;   
+    margin-left: -119px;
   };
   .posfixed{
-    right: 90px;    
+    right: 115px;    
   }  
 }
 
 @media screen and (max-width:800px){  
-  app-expansion-overview {  
-      position: relative;
+  .routerstyling {  
+    left: 32px;
   };
+
   mat-tab-header{
     width: 700px;  
   };
-  #gridR{
-    width: 674px;
+  app-expansion-overview {    
+    left: 32px;    
+};
+mat-accordion{
+  position: relative;
+}
+.card-header-image {margin-left: 697px};
+
+#gridR{
+    width: 600px;
+    flex:1;   
+    margin-left: 0;    
   };
-  div.gridMain{  
-    height: 100%;
-    width: 771px;
-  };  
-  .card-header-image {
-    margin-left: 810px !important;
-  };
+  
   // CSS Selenium Driver based on CSS
   div[id^="cdk-overlay-"]{
     bottom: 0 !important;
@@ -367,7 +375,7 @@ address{
     right: 0 !important;
   };
   .posfixed{
-    right: 110px;    
+    right: 60px;    
   }    
 }
 
@@ -389,12 +397,11 @@ address{
 }
 
 .btSubmenuDB{
-    border-radius: 5px;    
-    border-width: 1px;    
+    border-radius: 5px;
+    border-width: 1px;
     border-color: inherit;
     position: fixed;
-    top: 50px;    
-    left: 62px;
+    left: 64px;
 }
 
 .txtsizesubtitle{

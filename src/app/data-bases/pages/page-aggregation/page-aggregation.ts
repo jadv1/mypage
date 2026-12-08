@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { GridListDynamic } from '../../../grid-list-dynamic/grid-list-dynamic';
@@ -15,7 +15,10 @@ import { CardOverview } from './card-overview/card-overview';
    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
-export class PageAggregation{
+export class PageAggregation implements OnInit {
+  ngOnInit(): void {
+    
+  }
 
   tiles = new GridListDynamic();
 }

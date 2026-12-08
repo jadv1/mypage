@@ -1,13 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { RouterLink } from '@angular/router';
+import { RouterLink} from '@angular/router';
 import {MatTreeModule} from '@angular/material/tree';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
-
 import { constDB, contSws, arrobtree, arrobtree_tools, arrobtree_tsting, tree_etl } from '../contentsmenues';
-import { copyArrayItem } from '@angular/cdk/drag-drop';
 
 
 interface SubjectNode {

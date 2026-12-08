@@ -110,11 +110,10 @@ export const contSys = {
 
 // ============================================================ AUX FUNCTIONS ============================================================ //
 function showFabButt(bt: HTMLElement) {
-  bt.className="posfixed mdc-fab"
-  
+  bt.classList.remove("mdc-fab--exited")
 }
 function hideFabButt(bt: HTMLElement) {
-  bt.className="mdc-fab--exited"
+  bt.classList.add("mdc-fab--exited")
 }
 
 export function  appearbutt() {  
