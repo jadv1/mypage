@@ -3,7 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import {UpperCasePipe}  from '@angular/common'
 
 import { MatIcon } from '@angular/material/icon';
-import { addEvents, constDB, dbObj, goTop, pointerMoveEv } from '../../../../contentsmenues';
+import { addEvents, constDB, dbObj, FindElement, goTop, Locator, ManageElement, pointerMoveEv, TxtMngment } from '../../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 
@@ -20,6 +20,10 @@ export class CardOverview implements OnInit, AfterViewInit  {
   offbut: boolean = false;
   titleh1 = constDB.topicagre
   arrmov: Number[] = [];
+  tm = (new (TxtMngment as any))
+  fe = (new (FindElement as any))
+
+  
   
   arr3D= [[[]],[[]],[[]]];
   
@@ -27,11 +31,18 @@ export class CardOverview implements OnInit, AfterViewInit  {
     this.printMainTables()
     this.printTablRes()    
     pointerMoveEv()
-    addEvents()
+    addEvents()    
   }
 
   ngAfterViewInit(): void {    
     goTop();
+    
+    //Formating Group by paragraph
+    // this.tm.formatParagraph(this.fe.getThisElement(Locator.p));
+    let arrParagraph = this.fe.getElements(Locator.ag_p)
+    arrParagraph.forEach((ele: HTMLElement) => {
+      this.tm.formatParagraph(ele);
+    });
   }
   
   subtitleH4: String[] = [    
@@ -76,10 +87,10 @@ export class CardOverview implements OnInit, AfterViewInit  {
 
 // ====================================================== MESSAGES ====================================================== //
   msgaggre: string = "Using aggregate functions allows us to perform calculated operations over all rows that meet certain condition (or over all rows in the table),\
-                      but when we need to perform these operations depending on a perticular cretaria, \"Group by\" can help us with that.";
+                      but when we need to perform these operations depending on a perticular cretaria, \"group by\" can help us with that.";
   msgorderby: string = "It's also valid \"ORDER BY 2\" or \"ORDER BY SUM(subj_cred)\"";  
 
-  msghaving1: string = "Once the calculated information over the groups of rows is obtained using the group by, it is possible to filter these results and showing only those we need using the having clause. \"Having\" is to \"Group by\" the same as \"Where\" is to \"Select-From\".";
+  msghaving1: string = "Once the calculated information over the groups of rows is obtained using the \"group by\", it is possible to filter these results and showing only those we need using the having clause. \"Having\" is to \"group by\" the same as \"Where\" is to \"Select-From\".";
   msghaving2: string = "The condition of the \"Having\" clause is not necessarily over the calculus to show, e.g.:";
   msghaving = [this.msghaving1, this.msghaving2]  
   // ====================================================== END MESSAGES ====================================================== //

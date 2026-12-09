@@ -75,6 +75,15 @@ h3{
   color: #5b4d0a;
 }
 
+.cod_p {
+  background-color: #e3dfca;
+  color:#372e00;
+  font-weight: bold;
+  border-radius: 3px;
+  font-family:"Courier New", monospace;
+  padding: 0 3px;
+}
+
 :root {
   @include mat.card-overrides((
     elevated-container-color: rgb(237, 235, 235),    
@@ -299,7 +308,10 @@ address{
 }
 
 #gridR{  
+  // M = 1186,625258px; 888px; 494,4px
+  // m = 733,3747416px; 550px; 305,6px
   // Aura = 1920px
+  
   width: 1187px;
   flex:1;   
   margin-left: -442px;

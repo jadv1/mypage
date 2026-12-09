@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from '@angular/material/card';
-import { constDB, tabTeacher, tipDb_Insert, p_insert2, dbObj, pointerMoveEv, addEvents } from '../../../../contentsmenues';
+import { constDB, tabTeacher, pointerMoveEv, addEvents, Locator, FindElement, TxtMngment, tipDb_Insert, dbObj } from '../../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 @Component({
@@ -11,6 +11,8 @@ import { AuxFunc } from '../../aux-func/aux-func';
 })
 
 export class CardDtmptn implements OnInit{
+  tm = (new (TxtMngment as any))
+  fe = (new (FindElement as any))
 
   ngOnInit():void{    
     let elem_span1 = document.createElement('span'); 
@@ -50,6 +52,14 @@ export class CardDtmptn implements OnInit{
     addEvents();
   }
 
+    ngAfterViewInit(): void {          
+      this.tm.formatParagraph(this.fe.getThisElement(Locator.dm_p1));
+      let arrParagraph = this.fe.getElements(Locator.dm_p)
+      arrParagraph.forEach((ele: HTMLElement) => {
+        this.tm.formatParagraph(ele);
+      });
+    }
+
   titleh1 = constDB.topicdman
   Id2 = tabTeacher.records[1].id
   name2 = tabTeacher.records[1].name
@@ -59,9 +69,7 @@ export class CardDtmptn implements OnInit{
   
   // ====================================================== MESSAGES ====================================================== //
   tipDb_Insert = tipDb_Insert
-  msgaggre: string = "In order to modify the database, we can use 3 commands INSERT, DELETE, and UPDATE"; 
-  p_insert2 = p_insert2
-  p_insert4 = dbObj.p_insert4
+  msgaggre: string = "In order to modify the database, we can use 3 commands \"INSERT\", \"DELETE\", and \"UPDATE\"";     
   q1 = dbObj.q1
              
              q2 = "INSERT INTO "+tabTeacher.tabname+" VALUES ( "+getExpressionList(this.reg1)+" )"             
@@ -76,21 +84,20 @@ export class CardDtmptn implements OnInit{
   
   headerqries = [
     {p:undefined, headerquery: 'Register a new teacher with the following information:', arr: this.q2_insert, reg: this.reg1},
-    {p:this.p_insert2, headerquery: 'Register a teacher with ID number '+this.Id2+' and the name '+this.name2, arr: this.q3_insert, reg: this.reg2},
-    {p:this.p_insert4, headerquery: dbObj.headerquery4, arr: this.q4_1_insert, reg: this.reg2}
+    {p:constDB.p.ins_p2, headerquery: 'Register a teacher with ID number '+this.Id2+' and the name '+this.name2, arr: this.q3_insert, reg: this.reg2},
+    {p:constDB.p.ins_p3, headerquery: dbObj.headerquery4, arr: this.q4_1_insert, reg: this.reg2}
   ]
 
   arrSessions = [{desc: "Insert", 
-                  p_insert1 : "To enter new data into a database, we'll use the SQL INSERT command.\
-                              The minimal expression comprises two clauses: INTO and VALUES.",
+                  p_insert1 : constDB.p.ins_p1,
                   q1_insert: this.q1.split(" "),
                   subdesc: dbObj.h3, arrObjQueries: this.headerqries},
                  {desc: "Delete", 
-                  p_insert1 : dbObj.dlt.p1,
+                  p_insert1 : constDB.p.dlt.p1,
                   q1_insert: dbObj.dlt.q1.split(" "),
                 },
                  {desc: "Update", 
-                  p_insert1 : dbObj.upd.p1,
+                  p_insert1 : constDB.p.upd.p1,
                   q1_insert: dbObj.upd.q1.split(" "),}];
 }
 function getExpressionList(reg1: any) {
