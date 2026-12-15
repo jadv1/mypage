@@ -15,12 +15,16 @@ export var tabTeacher = {tabname: "teachers",
                          records:[
                           {id:"60", name:"John Wood", cat:"XYZ", reg:"01/01/1905"},
                           {id:"88", name:"George Dan", cat:"", reg:""}]}
+export var tabSubject = {tabname: "subjects"}
+
 let kWDb = {
   ins: "INSERT ", 
   insint: "INSERT INTO ", 
   dlt: "DELETE ", 
   udt: "UPDATE ",
-  sel: "SELECT "
+  whr: "WHERE ",
+  sel: "SELECT ",  
+  drpt: "DROP TABLE "  
 }
 
 export const constDB = {
@@ -44,12 +48,18 @@ export const constDB = {
               the ones that can be left out.",
        ins_p3:"It is possible to insert the result of a query instead of specifying the exact \
             list of values to be inserted. This allows us to insert multiple rows into a table \
-            with a single operation, there will be as many rows inserted as the number of rows the \""+(kWDb.sel.trim())+"\" statement returns.",
-             
+            with a single operation, there will be as many rows inserted as the number of rows the \""+kWDb.sel.trim()+"\" statement returns.",             
        dlt: {
-              p1: "\""+(kWDb.dlt.trim())+"\" allows us to delete the rows in a table (relation). Rows are deleted from only one table at a time. \
-            Nevertheless, the deletion may propagate to rows in other relations if Referential Triggered Actions are \
-            specified in the referential integrity constraints of the DDL."},
+              p1: "\""+kWDb.dlt.trim()+"\" allows us to delete the rows in a table (relation). Rows are deleted from only one table at a time. \
+            Nevertheless, the deletion may propagate to rows in other relations if _i_Referential Triggered Actions_i_ are \
+            specified in the referential integrity constraints of the DDL.",
+              p2: "As in others SQL queries, when using the \""+kWDb.whr.trim()+"\" clause, 0 or several tuples are deleted. \
+            If no \""+kWDb.whr.trim()+"\" clause is used, all tuples will be deleted and the table remains empty. In case \
+            we want to remove also the table, the \""+kWDb.drpt.trim()+"\" command must be used.",
+              p3: "Delete all subjects with less than 5 credits.",
+              p4: "Delete all subjects."
+          }
+          ,
       upd: {
               p1: "\""+(kWDb.udt.trim())+"\" allows us to modify the information contained in a relation.",}            
       },
@@ -70,7 +80,9 @@ export var dbObj = {
   headerquery4: "Let's say we need to populate a temporary table ( "+tabTeacher.tabname_temp+" ) we created that has as fields (ID and name),\
                 with the same data as our table "+tabTeacher.tabname+" has. The following query will do the job:",
   dlt: {
-    q1: kWDb.dlt+"_FROM tableName [ _WHERE condition ]"
+    q1: kWDb.dlt+"_FROM tableName [ _WHERE condition ]",
+    q2: kWDb.dlt+"_FROM "+tabSubject.tabname+" _WHERE subj_cred < 5",
+    q3: kWDb.dlt+"_FROM "+tabSubject.tabname,
   },
   upd: {    
     q1: kWDb.udt+"tableName [tableAlias] SET { { field=expression | field=subquery} | fieldList=subquery} \
@@ -245,27 +257,57 @@ export function  pointerMoveEv(){
     }
     
     export function TxtMngment(){}
-    TxtMngment.prototype.formatParagraph = (ele: HTMLElement) => {
-        TxtMngment.prototype.applyformat(ele, "\"");
+    TxtMngment.prototype.formatParagraph = (ele: HTMLElement, bounds: string) => {
+      
+        TxtMngment.prototype.applyformat(ele, bounds);
+      
     }
 
+    // Surround a <code> Markup and format its content.
     TxtMngment.prototype.applyformat = (ele: HTMLElement, str: string)=>{
-      let arrstr = ele.textContent.split(str);  
-      let mngmt_el = null;
 
-      for (let i = 0; i < arrstr.length; i++) {
-        if(i>1 && i%2 == 0){          
-          ele.appendChild(document.createTextNode(arrstr[i]))
-        }
-        else if (i%2 == 0){
-          ele.textContent = arrstr[i]      
-        }
-        else{
-          mngmt_el = new (ManageElement as any);
-          let elecod = mngmt_el.createElem("code");
-          elecod.classList.add("cod_p")
-          elecod.textContent = arrstr[i]
-          ele.appendChild(elecod);
-        }      
-      }      
+      let mngmt_el = null;   
+      
+      let p_txt = ele.innerHTML;
+      ele.textContent = "";
+      applyFormatRecursive(p_txt, str)
+
+      
+      function applyFormatRecursive(textContent: string, str: string){
+        let arrstr = textContent.split(str); 
+
+        for (let i = 0; i < arrstr.length; i++) {
+          if(i%2 == 0){          
+            ele.innerHTML += arrstr[i]
+            // ele.appendChild(document.createTextNode(arrstr[i]))
+          }
+          // else if (i%2 == 0){            
+          //   ele.appendChild(document.createTextNode(arrstr[i]))
+          // }
+          else{
+            if(str === "\""){            
+              setElement("code", "cod_p", arrstr[i]);
+            }
+            else if(str === "_i_"){
+              setElement("span", "spn_p", arrstr[i]);
+            }            
+          }                
+        }   
+      }
+
+      function setElement(eName: string, clss: string, str: string){
+        mngmt_el = new (ManageElement as any);
+        let elecod = mngmt_el.createElem(eName);
+        elecod.classList.add(clss)
+        elecod.appendChild(document.createTextNode(str))        
+        ele.appendChild(elecod);
+      }
+    }
+
+    TxtMngment.prototype.formatParagraphWithBounds = (loc: string, bound: string ) => {
+
+      let arrParagraph = (new (FindElement as any)).getElements(loc);
+      arrParagraph.forEach((ele: HTMLElement) => {
+        TxtMngment.prototype.formatParagraph(ele, bound);
+      });
     }

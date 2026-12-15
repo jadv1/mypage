@@ -13,9 +13,11 @@
         @for (arr of arrSessions; track arr; let i = $index){            
             <section>
                 <h2>{{arr.desc}}</h2>
-                <p class="tab1 txtsizesubtitle">{{arr.p_insert1}}</p>
-                <app-aux-func class="sqlcell tab2" [arrstr]="arr.q1_insert"></app-aux-func>
-                @if (arr.desc==arrSessions[0].desc) {<!-- Insert -->                    
+                <p class="tab1 txtsizesubtitle">{{arr.p1}}</p>
+                <app-aux-func class="sqlcell tab2" [arrstr]="arr.q1"></app-aux-func>
+
+                <!-- ============================ Insert ============================ -->
+                @if (arr.desc==arrSessions[0].desc) {
                     @for (hdrAndqry of headerqries; track hdrAndqry; let j = $index) {
                         @if(hdrAndqry.p!==undefined){                        
                             @if(j==2){
@@ -50,8 +52,14 @@
                     }  
                 
                 }
-                @else if (arr.desc==arrSessions[2].desc) {<!-- Delete -->
-
+                <!-- ============================ Delete ============================ -->
+                @else if (arr.desc==arrSessions[1].desc) {
+                    <p class="tab1 txtsizesubtitle">{{arr.p2}}</p>
+                    <mat-card-subtitle class="tab2">{{arr.p3}}</mat-card-subtitle>                    
+                    <app-aux-func class="sqlcell tab2" [arrstr]="arr.qries?.q2"></app-aux-func>
+                    <mat-card-subtitle class="tab2">{{arr.p4}}</mat-card-subtitle>                    
+                    <app-aux-func class="sqlcell tab2" [arrstr]="arr.qries?.q3"></app-aux-func>
+                    
                 }
                 @else {<!-- Update -->
 

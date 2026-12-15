@@ -8,9 +8,6 @@
     padding-top: 3px;
 }
 
-.mat-mdc-card-subtitle{
-    margin-left: 4px;
-}
 mat-card-content > div > p{
     margin-left: 2px;
 }

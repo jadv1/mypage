@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardSubtitle } from '@angular/material/card';
-import { constDB, tabTeacher, pointerMoveEv, addEvents, Locator, FindElement, TxtMngment, tipDb_Insert, dbObj } from '../../../../contentsmenues';
+import { constDB, tabTeacher, pointerMoveEv as pointerMoveEvent, addEvents, Locator, FindElement, TxtMngment, tipDb_Insert, dbObj } from '../../../../contentsmenues';
 import { AuxFunc } from '../../aux-func/aux-func';
 
 @Component({
-  imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, AuxFunc],
+  imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, AuxFunc, MatCardSubtitle],
   selector: 'app-card-dtmptn',
   styleUrl: './card-dtmptn.css',
   templateUrl: './card-dtmptn.html',
@@ -47,17 +47,14 @@ export class CardDtmptn implements OnInit{
 
     let elem_matcrd = document.querySelector('app-card-dtmptn'); 
     elem_matcrd?.appendChild(elem_btn);
-
-    pointerMoveEv();
-    addEvents();
   }
 
-    ngAfterViewInit(): void {          
-      this.tm.formatParagraph(this.fe.getThisElement(Locator.dm_p1));
-      let arrParagraph = this.fe.getElements(Locator.dm_p)
-      arrParagraph.forEach((ele: HTMLElement) => {
-        this.tm.formatParagraph(ele);
-      });
+    ngAfterViewInit(): void {     
+      pointerMoveEvent();
+      addEvents(); 
+      this.tm.formatParagraphWithBounds(Locator.dm_p1, "\"");
+      this.tm.formatParagraphWithBounds(Locator.dm_p, "\"");
+      this.tm.formatParagraphWithBounds(Locator.dm_p, "_i_");      
     }
 
   titleh1 = constDB.topicdman
@@ -71,12 +68,12 @@ export class CardDtmptn implements OnInit{
   tipDb_Insert = tipDb_Insert
   msgaggre: string = "In order to modify the database, we can use 3 commands \"INSERT\", \"DELETE\", and \"UPDATE\"";     
   q1 = dbObj.q1
-             
-             q2 = "INSERT INTO "+tabTeacher.tabname+" VALUES ( "+getExpressionList(this.reg1)+" )"             
-             q3 = "INSERT INTO "+tabTeacher.tabname+" ("+tabTeacher.fieldname.f1+", "+tabTeacher.fieldname.f2+") VALUES ( "+getExpressionList(this.reg2)+" )"
+  q2 = "INSERT INTO "+tabTeacher.tabname+" VALUES ( "+getExpressionList(this.reg1)+" )"             
+  q3 = "INSERT INTO "+tabTeacher.tabname+" ("+tabTeacher.fieldname.f1+", "+tabTeacher.fieldname.f2+") VALUES ( "+getExpressionList(this.reg2)+" )"
   q4 = dbObj.q4
   q4_1 = dbObj.q4_1+dbObj.s4_1
   // ====================================================== END MESSAGES ====================================================== //
+
   q2_insert: string[] = this.q2.split(" ");
   q3_insert: string[] = this.q3.split(" ");
   q4_insert: string[] = this.q4.split(" ");
@@ -89,16 +86,23 @@ export class CardDtmptn implements OnInit{
   ]
 
   arrSessions = [{desc: "Insert", 
-                  p_insert1 : constDB.p.ins_p1,
-                  q1_insert: this.q1.split(" "),
+                  p1: constDB.p.ins_p1,
+                  q1: this.q1.split(" "),
                   subdesc: dbObj.h3, arrObjQueries: this.headerqries},
                  {desc: "Delete", 
-                  p_insert1 : constDB.p.dlt.p1,
-                  q1_insert: dbObj.dlt.q1.split(" "),
+                  p1: constDB.p.dlt.p1,
+                  q1: dbObj.dlt.q1.split(" "),
+                  p2 : constDB.p.dlt.p2,
+                  p3 : constDB.p.dlt.p3,
+                  p4 : constDB.p.dlt.p4,
+                  qries: {
+                    q1: dbObj.dlt.q1.split(" "), 
+                    q2: dbObj.dlt.q2.split(" "), 
+                    q3: dbObj.dlt.q3.split(" ")}
                 },
                  {desc: "Update", 
-                  p_insert1 : constDB.p.upd.p1,
-                  q1_insert: dbObj.upd.q1.split(" "),}];
+                  p1 : constDB.p.upd.p1,
+                  q1: dbObj.upd.q1.split(" "),}];
 }
 function getExpressionList(reg1: any) {
   let explist="'"

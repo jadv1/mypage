@@ -30,19 +30,15 @@ export class CardOverview implements OnInit, AfterViewInit  {
   ngOnInit():void{    
     this.printMainTables()
     this.printTablRes()    
-    pointerMoveEv()
-    addEvents()    
   }
 
-  ngAfterViewInit(): void {    
+  ngAfterViewInit(): void { 
+    pointerMoveEv()
+    addEvents()       
     goTop();
     
-    //Formating Group by paragraph
-    // this.tm.formatParagraph(this.fe.getThisElement(Locator.p));
-    let arrParagraph = this.fe.getElements(Locator.ag_p)
-    arrParagraph.forEach((ele: HTMLElement) => {
-      this.tm.formatParagraph(ele);
-    });
+    //Formating Group by paragraph    
+    this.tm.formatParagraphWithBounds(Locator.ag_p, "\"");    
   }
   
   subtitleH4: String[] = [    
@@ -191,9 +187,8 @@ teac_id|teac_name|SUBJECTS;\
     });
   }
 }
-
 // Printing tables
-function printTabls(bucket_tables: { nameTbl: string; tbl: string[]; }[], arr3Dres: string[][][]) {
+function printTabls(bucket_tables: BucketTab, arr3Dres: string[][][]) {
   for (let k = 0; k < bucket_tables.length; k++) {
     for (let i = 0; i < bucket_tables[k].tbl.length; i++) {
       if(i==0){
@@ -205,3 +200,7 @@ function printTabls(bucket_tables: { nameTbl: string; tbl: string[]; }[], arr3Dr
     }
   }
 }
+type BucketTab = {
+  nameTbl: string; 
+  tbl: string[];
+}[];

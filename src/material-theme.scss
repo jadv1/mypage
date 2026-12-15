@@ -85,6 +85,9 @@ h3{
   border: 1px solid #c1c0c0;
   line-height: 3.3ex;
 }
+.spn_p {
+  font-style: italic;
+}
 
 :root {
   @include mat.card-overrides((
@@ -111,8 +114,18 @@ h3{
       divider-color: #948A54,
       container-color: #f8f8f8
   ));  
+  @include mat.divider-overrides((
+    color: #eee8c8,
+    width: 1px,
+  ));
 }
 
+.mat-divider_V{   
+  position: relative;
+  top: 10px;
+  right: 45px;
+  height: 30px  
+}
 mat-tab-group {  
   @include mat.tabs-overrides((
     active-focus-label-text-color: #948A54,
@@ -137,7 +150,6 @@ app-expansion-overview {
     position: absolute;      
     z-index: 1;
 };
-
 
 .app-toolbar {
     position: fixed;
@@ -288,15 +300,6 @@ address{
 .offbut{
     display: none;
 }
-// ============================================================== @MEDIA ============================================================== //
-
-// app-card-overview
-@media screen{
-  .card {
-    height: auto; 
-    border: none;
-  }
-}
 
 .gridMain {
   position: relative;    
@@ -340,6 +343,15 @@ address{
 mat-accordion{
   position: fixed;
 }
+// ============================================================== @MEDIA ============================================================== //
+
+// app-card-overview
+@media screen{
+  .card {
+    height: auto; 
+    border: none;
+  }
+}
 
 @media screen and (max-width:1440px){
   .card-header-image {margin-left: 910px;};
@@ -357,7 +369,12 @@ mat-accordion{
   }  
 }
 
-@media screen and (max-width:800px){  
+@media screen and (max-width:800px){ 
+  .mat-divider_V{   
+    top: 8px;
+    right: 29px;
+    height: 27px;
+  }
   .routerstyling {  
     left: 32px;
   };
@@ -367,13 +384,13 @@ mat-accordion{
   };
   app-expansion-overview {    
     left: 32px;    
-};
-mat-accordion{
-  position: relative;
-}
-.card-header-image {margin-left: 697px};
+  };
+  mat-accordion{
+    position: relative;
+  }
+  .card-header-image {margin-left: 697px};
 
-#gridR{
+  #gridR{
     width: 600px;
     flex:1;   
     margin-left: 0;    
@@ -410,6 +427,8 @@ mat-accordion{
   };
 }
 
+// ============================================================== End @MEDIA =========================================================== //
+
 .btSubmenuDB{
     border-radius: 5px;
     border-width: 1px;
@@ -426,7 +445,8 @@ mat-accordion{
 .tab1{    
     margin-left: 1em;
 }
-.tab2{    
+
+#goUp .tab2{    
     margin-left: 2em;
 }
 .spacingAfter{

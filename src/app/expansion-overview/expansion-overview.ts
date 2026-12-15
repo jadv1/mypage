@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { RouterLink} from '@angular/router';
 import {MatTreeModule} from '@angular/material/tree';
@@ -22,12 +22,9 @@ interface SubjectNode {
 })
 
 
-export class ExpansionOverview  implements OnInit {
+export class ExpansionOverview {
   bckgd = false;
   arrobtreeex = [{otopic: {topic: '', route: '', bckgd: true}}]
-  
-  ngOnInit(): void{      
-  }
 
   @Input() title: string | undefined
                       
